@@ -22,6 +22,9 @@ def predict_next_word(text):
 
     token_list = tokenizer.texts_to_sequences([text])[0]
 
+    if not token_list:
+        return "Unknown"
+
     token_list = pad_sequences(
         [token_list],
         maxlen=max_sequence_len - 1,
