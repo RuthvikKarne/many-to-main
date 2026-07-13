@@ -5,34 +5,16 @@ import streamlit as st
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing.sequence import pad_sequences
 
-# ------------------------------------
-# Configuration
-# ------------------------------------
-
 MODEL = "model.keras"
 TOKENIZER = "tokenizer.pkl"
 
-# ------------------------------------
-# Load Model
-# ------------------------------------
-
 model = load_model(MODEL)
-
 with open(TOKENIZER, "rb") as f:
     tokenizer = pickle.load(f)
-
-# Reverse Dictionary
 index_word = {}
-
 for word, index in tokenizer.word_index.items():
     index_word[index] = word
-
 max_sequence_len = model.input_shape[1] + 1
-
-
-# ------------------------------------
-# Predict Next Word
-# ------------------------------------
 
 def predict_next_word(text):
 
